@@ -226,8 +226,8 @@ function step(){
    }else if(t===2||t===5){dead=true;z.fx.push({x:b.x,y:b.y,t:0,m:6,r:5});if(b.o.isP)snd("steel");}
    else if(z.hq.alive&&b.o.isP&&b.x>z.hq.x*T&&b.x<z.hq.x*T+32&&b.y>z.hq.y*T&&b.y<z.hq.y*T+32){destroyHQ(z);dead=true;}
    else if(b.o.isP){
-    for(const e of z.enemies)if(b.x>e.x&&b.x<e.x+32&&b.y>e.y&&b.y<e.y+32){hitEnemy(z,e);dead=true;break;}
-   }else{const q=G.ps.find(q=>q.alive&&b.x>q.x&&b.x<q.x+32&&b.y>q.y&&b.y<q.y+32);if(q){dead=true;hurt(z,q);if(G.state==="over")return;}}
+    for(const e of z.enemies)if(b.x>e.x-3&&b.x<e.x+35&&b.y>e.y-3&&b.y<e.y+35){hitEnemy(z,e);dead=true;break;}if(!dead&&G.ps.some(q=>q.alive&&q!==b.o&&b.x>q.x-3&&b.x<q.x+35&&b.y>q.y-3&&b.y<q.y+35)){dead=true;z.fx.push({x:b.x,y:b.y,t:0,m:6,r:5});}
+   }else{const q=G.ps.find(q=>q.alive&&b.x>q.x-3&&b.x<q.x+35&&b.y>q.y-3&&b.y<q.y+35);if(q){dead=true;hurt(z,q);if(G.state==="over")return;}else if(z.enemies.some(e=>e!==b.o&&b.x>e.x-3&&b.x<e.x+35&&b.y>e.y-3&&b.y<e.y+35)){dead=true;z.fx.push({x:b.x,y:b.y,t:0,m:6,r:5});}}
   }
   if(dead)z.bullets.splice(i,1);
  }
